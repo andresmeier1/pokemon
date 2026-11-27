@@ -23,7 +23,6 @@ const GEN1_TYPES = [
 
 const form = document.getElementById("pokemon-form");
 const typeButtonsContainer = document.getElementById("type-buttons");
-const screenHeading = document.getElementById("screen-heading");
 const pokemonListContainer = document.getElementById("pokemon-list");
 const resultContainer = document.getElementById("pokemon-result");
 const submitButton = form.querySelector('button[type="submit"]');
@@ -171,9 +170,7 @@ function renderTypeButtons() {
     typeButtonsContainer.replaceChildren(fragment);
 }
 
-function renderPokemonList(type, list) {
-    screenHeading.textContent = `2. ${type.toUpperCase()} (${list.length})`;
-
+function renderPokemonList(list) {
     if (list.length === 0) {
         renderListStatus("No Gen 1 Pokemon found for this type.");
         return;
@@ -207,7 +204,6 @@ async function selectType(type) {
     renderTypeButtons();
 
     const requestId = ++latestTypeRequestId;
-    screenHeading.textContent = `2. ${type.toUpperCase()}`;
     renderListStatus("Scanning Pokedex...");
 
     try {
@@ -215,7 +211,7 @@ async function selectType(type) {
         if (requestId !== latestTypeRequestId) {
             return;
         }
-        renderPokemonList(type, list);
+        renderPokemonList(list);
     } catch (error) {
         if (requestId !== latestTypeRequestId) {
             return;
