@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen 1 Pokemon</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <h1 class="title">
+            <img src="assets/pokemon-logo.svg" alt="Pokemon" class="pokemon-logo" width="270" height="99">
+        </h1>
+        <div class="pokedex-layout">
+            <section class="pokedex-device" aria-label="Pokedex selector">
+                <div class="pokedex-top-bar">
+                    <span class="pokedex-lens" aria-hidden="true"></span>
+                    <div class="pokedex-lights" aria-hidden="true">
+                        <span class="pokedex-led pokedex-led--red"></span>
+                        <span class="pokedex-led pokedex-led--yellow"></span>
+                        <span class="pokedex-led pokedex-led--green"></span>
+                    </div>
+                    <span class="pokedex-badge">POKEDEX</span>
+                </div>
+
+                <form id="pokemon-form" class="pokemon-form">
+                    <div class="type-filter">
+                        <span class="type-filter-label">1. Choose a Type:</span>
+                        <div id="type-buttons" class="type-buttons" role="group" aria-label="Pokemon types"></div>
+                    </div>
+
+                    <fieldset class="pokedex-screen">
+                        <legend id="screen-heading" class="screen-heading">2. Choose a Pokemon:</legend>
+                        <div id="pokemon-list" class="pokemon-list" aria-live="polite"></div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="submit" class="action-btn submit-btn">Get Pokemon</button>
+                        <button type="button" id="random-btn" class="action-btn random-btn">Random</button>
+                    </div>
+                </form>
+            </section>
+            <section id="pokemon-result" class="pokemon-result" aria-live="polite"></section>
+        </div>
+    </main>
+</body>
+</html>

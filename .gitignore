@@ -1,0 +1,7 @@
+# Local PowerShell transcript logs
+[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]/
+PowerShell_transcript.*.txt
+
+# OS artifacts
+.DS_Store
+Thumbs.db
