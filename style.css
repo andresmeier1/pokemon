@@ -33,6 +33,8 @@ body {
 }
 
 .pokedex-device {
+    width: 100%;
+    box-sizing: border-box;
     background: linear-gradient(160deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
     border: 4px solid #7f1d1d;
     border-radius: 22px 22px 22px 42px;
@@ -318,7 +320,13 @@ body {
     }
 
     .pokemon-result {
+        width: 100%;
         min-height: auto;
+        scroll-margin-bottom: 1rem;
+    }
+
+    .pokemon-card {
+        max-width: none;
     }
 }
 

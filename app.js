@@ -1,5 +1,6 @@
 const POKEAPI_BASE_URL = "https://pokeapi.co/api/v2";
 const MAX_GEN1_ID = 151;
+const MOBILE_BREAKPOINT = "(max-width: 780px)";
 const GEN1_TYPES = [
     "fire",
     "water",
@@ -275,6 +276,20 @@ function renderPokemonCard(pokemon) {
     resultContainer.replaceChildren(card);
 }
 
+function scrollToResultOnMobile() {
+    if (!window.matchMedia(MOBILE_BREAKPOINT).matches) {
+        return;
+    }
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => {
+        resultContainer.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "end"
+        });
+    });
+}
+
 async function loadPokemon(identifier) {
     submitButton.disabled = true;
     randomButton.disabled = true;
@@ -284,6 +299,7 @@ async function loadPokemon(identifier) {
         const raw = await fetchPokemon(identifier);
         const pokemon = mapPokemonData(raw);
         renderPokemonCard(pokemon);
+        scrollToResultOnMobile();
     } catch (error) {
         renderStatus(error instanceof Error ? error.message : "Failed to fetch Pokemon.", true);
     } finally {
