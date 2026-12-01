@@ -379,6 +379,20 @@ function renderPokemonCard(pokemon) {
     );
 
     card.append(header, frame, meta, movesSection, statsGrid, footer);
+
+    card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width) * 100;
+        const y = ((event.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty("--holo-x", `${x.toFixed(1)}%`);
+        card.style.setProperty("--holo-y", `${y.toFixed(1)}%`);
+    });
+
+    card.addEventListener("pointerleave", () => {
+        card.style.removeProperty("--holo-x");
+        card.style.removeProperty("--holo-y");
+    });
+
     resultContainer.replaceChildren(card);
 }
 

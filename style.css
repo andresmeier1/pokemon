@@ -303,6 +303,7 @@ body {
         0 0 0 1px #b68b14,
         inset 0 0 0 2px rgba(255, 255, 255, 0.55),
         0 14px 28px rgba(15, 23, 42, 0.24);
+    overflow: hidden;
     transform-origin: center center;
     animation: deal-card 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -311,15 +312,67 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: 5px;
-    background: linear-gradient(
-        125deg,
-        rgba(255, 255, 255, 0.38) 0%,
-        rgba(255, 255, 255, 0) 38%,
-        rgba(255, 255, 255, 0.18) 65%,
-        rgba(255, 255, 255, 0) 100%
-    );
+    z-index: 2;
+    background:
+        radial-gradient(
+            circle at var(--holo-x, 50%) var(--holo-y, 40%),
+            rgba(255, 255, 255, 0.42) 0%,
+            rgba(186, 230, 253, 0.22) 28%,
+            rgba(244, 114, 182, 0.16) 50%,
+            transparent 72%
+        ),
+        linear-gradient(
+            125deg,
+            rgba(255, 255, 255, 0.3) 0%,
+            rgba(255, 255, 255, 0) 40%,
+            rgba(255, 255, 255, 0.2) 68%,
+            rgba(255, 255, 255, 0) 100%
+        );
+    mix-blend-mode: soft-light;
     pointer-events: none;
+}
+
+.pokemon-card::after {
+    content: "";
+    position: absolute;
+    top: -25%;
+    bottom: -25%;
+    left: -60%;
+    width: 65%;
+    z-index: 3;
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 238, 153, 0.22) 32%,
+        rgba(125, 211, 252, 0.28) 44%,
+        rgba(255, 255, 255, 0.72) 50%,
+        rgba(244, 114, 182, 0.28) 56%,
+        rgba(167, 243, 208, 0.22) 68%,
+        transparent 100%
+    );
+    mix-blend-mode: screen;
+    transform: translateX(-120%) skewX(-18deg);
+    animation: holo-sweep 4.8s ease-in-out 320ms infinite;
+    pointer-events: none;
+}
+
+@keyframes holo-sweep {
+    0% {
+        transform: translateX(-120%) skewX(-18deg);
+        opacity: 0;
+    }
+    8% {
+        opacity: 0.95;
+    }
+    34% {
+        transform: translateX(340%) skewX(-18deg);
+        opacity: 0.95;
+    }
+    40%,
+    100% {
+        transform: translateX(340%) skewX(-18deg);
+        opacity: 0;
+    }
 }
 
 @keyframes deal-card {
@@ -363,7 +416,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pokemon-card {
+    .pokemon-card,
+    .pokemon-card::after,
+    .card-artwork-frame::before {
         animation: none;
     }
 }
@@ -528,17 +583,59 @@ body {
         0 3px 6px rgba(15, 23, 42, 0.18);
 }
 
+.card-artwork-frame::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: 0;
+    background-image:
+        radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.95) 0 1.5px, transparent 3.5px),
+        radial-gradient(circle at 78% 22%, rgba(254, 240, 138, 0.95) 0 2px, transparent 4.5px),
+        radial-gradient(circle at 34% 72%, rgba(165, 243, 252, 0.9) 0 1.8px, transparent 4px),
+        radial-gradient(circle at 84% 76%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 3.5px),
+        radial-gradient(circle at 54% 16%, rgba(249, 168, 212, 0.85) 0 1.8px, transparent 4.5px),
+        radial-gradient(circle at 14% 64%, rgba(255, 255, 255, 0.85) 0 1.5px, transparent 3.5px),
+        conic-gradient(
+            from 45deg at var(--holo-x, 50%) var(--holo-y, 45%),
+            rgba(255, 119, 181, 0.16),
+            rgba(255, 237, 135, 0.16),
+            rgba(110, 231, 183, 0.16),
+            rgba(125, 211, 252, 0.16),
+            rgba(192, 132, 252, 0.16),
+            rgba(255, 119, 181, 0.16)
+        );
+    mix-blend-mode: screen;
+    animation: holo-twinkle 3.2s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
 .card-artwork-frame::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        115deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.32) 45%,
-        transparent 65%
+    z-index: 2;
+    background: radial-gradient(
+        circle at var(--holo-x, 50%) var(--holo-y, 40%),
+        rgba(255, 255, 255, 0.44) 0%,
+        rgba(186, 230, 253, 0.18) 32%,
+        transparent 62%
     );
+    mix-blend-mode: soft-light;
     pointer-events: none;
+}
+
+@keyframes holo-twinkle {
+    0% {
+        opacity: 0.45;
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        opacity: 0.92;
+    }
+    100% {
+        opacity: 0.55;
+        transform: scale(1.04) rotate(2deg);
+    }
 }
 
 .card-artwork-frame--fire {
